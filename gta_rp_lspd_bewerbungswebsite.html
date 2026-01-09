@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAPD Bewerbung | GTA RP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.95)), url('https://wallpapercave.com/wp/wp6127861.jpg') center/cover no-repeat fixed;
+      color: #fff;
+    }
+    header {
+      padding: 110px 20px;
+      text-align: center;
+      animation: fadeIn 2s ease;
+    }
+    header h1 {
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+      color: #4da6ff;
+      font-weight: 800;
+      text-shadow: 0 0 15px rgba(77,166,255,0.8);
+    }
+    header h2 { color: #ddd; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    nav {
+      background: rgba(0,0,0,0.75);
+      padding: 15px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav a {
+      color: #fff;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav a:hover { color: #4da6ff; }
+
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 60px 20px;
+    }
+    .card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    h3 { color: #4da6ff; }
+    ul { line-height: 1.8; }
+
+    .cta { text-align: center; margin-top: 30px; }
+    button {
+      background: #4da6ff;
+      border: none;
+      padding: 15px 45px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 40px;
+      cursor: pointer;
+    }
+    button:hover { background: #3399ff; }
+
+    form input, form textarea, form select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: rgba(0,0,0,0.8);
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Los Angeles Police Department</h1>
+  <h2>GTA Roleplay | Jetzt beim LAPD bewerben</h2>
+</header>
+
+<nav>
+  <a href="#about">Über uns</a>
+  <a href="#ranks">Ränge</a>
+  <a href="#requirements">Voraussetzungen</a>
+  <a href="#apply">Bewerbung</a>
+</nav>
+
+<section id="about">
+  <div class="card">
+    <h3>Über das LAPD</h3>
+    <p>Das Los Angeles Police Department (LAPD) ist eine zentrale Polizei-Fraktion auf unserem GTA RP Server. Wir legen Wert auf realistisches, professionelles und respektvolles Roleplay.</p>
+  </div>
+</section>
+
+<section id="ranks">
+  <div class="card">
+    <h3>Rangstruktur</h3>
+    <ul>
+      <li>Cadet</li>
+      <li>Police Officer I–III</li>
+      <li>Senior Officer</li>
+      <li>Sergeant</li>
+      <li>Lieutenant</li>
+      <li>Captain</li>
+      <li>Chief of Police</li>
+    </ul>
+  </div>
+</section>
+
+<section id="requirements">
+  <div class="card">
+    <h3>Voraussetzungen</h3>
+    <ul>
+      <li>Mindestalter: serverabhängig (meist 16–18)</li>
+      <li>Regelkenntnis & sauberes RP</li>
+      <li>Mikrofon & Discord</li>
+      <li>Teamfähigkeit & Zuverlässigkeit</li>
+    </ul>
+  </div>
+</section>
+
+<section id="apply">
+  <div class="card">
+    <h3>Bewerbung (Discord)</h3>
+    <form id="applicationForm">
+      <input type="text" id="name" placeholder="RP-Name" required>
+      <input type="number" id="age" placeholder="Alter" required>
+      <input type="text" id="discord" placeholder="Discord-Name" required>
+      <textarea id="reason" rows="5" placeholder="Warum möchtest du dem LAPD beitreten?" required></textarea>
+      <div class="cta">
+        <button type="submit">Bewerbung absenden</button>
+      </div>
+    </form>
+    <p id="status"></p>
+  </div>
+</section>
+
+<footer>
+  © 2026 Los Angeles Police Department | GTA RP | Fiktive Website
+</footer>
+
+<script>
+  const webhookURL = "DEIN_DISCORD_WEBHOOK_HIER"; // <-- HIER EINFÜGEN
+
+  document.getElementById('applicationForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const data = {
+      content: "🚔 **Neue LAPD Bewerbung**\n" +
+        "**Name:** " + name.value + "\n" +
+        "**Alter:** " + age.value + "\n" +
+        "**Discord:** " + discord.value + "\n" +
+        "**Motivation:** " + reason.value
+    };
+
+    fetch(webhookURL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(() => {
+      document.getElementById('status').innerText = "Bewerbung erfolgreich gesendet!";
+      this.reset();
+    }).catch(() => {
+      document.getElementById('status').innerText = "Fehler beim Senden.";
+    });
+  });
+</script>
+
+</body>
+</html>
